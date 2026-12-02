@@ -137,10 +137,12 @@ const skillsSection = () => `
 
 const projectVisual = (visual) => {
   const views = {
+    parking: '<div class="visual-nav"><i></i><span>SMART PARKING / LIVE LOT</span><i></i></div><div class="parking-summary"><div class="parking-count"><span>LOT CAPACITY</span><strong>450 <i>BAYS</i></strong></div><div class="parking-types"><b>FOUR-WHEELER <i>200</i></b><b>TWO-WHEELER <i>250</i></b></div><div class="parking-bays"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="parking-note"><span>CHOOSE A BAY</span><b>BOOK · PAY · ARRIVE</b></div>',
     municipal: '<div class="visual-nav"><i></i><span>MY INDORE / SERVICES</span><i></i></div><div class="visual-lines"><b></b><b></b><b></b></div><div class="visual-panel"><span>PUBLIC SERVICE PORTAL</span><strong>Access the services<br />you need.</strong><i>SECURE CITIZEN ACCESS ↗</i></div><div class="visual-badge">INDORE<br />MUNICIPAL<br />CORPORATION</div>',
     rideshare: '<div class="visual-nav"><i></i><span>RIDER / LIVE TRIPS</span><i></i></div><div class="ride-map"><span class="ride-road ride-road--one"></span><span class="ride-road ride-road--two"></span><span class="ride-road ride-road--three"></span><i class="ride-route"></i><b class="ride-pin ride-pin--pickup"></b><b class="ride-pin ride-pin--dropoff"></b><span class="ride-map-label">INDORE / CENTRAL</span></div><div class="ride-status"><strong>Driver matched</strong><span>Live route · estimated arrival 4 min</span></div>',
     productivity: '<div class="visual-nav"><i></i><span>PRODUCTIVITY / KPI OVERVIEW</span><i></i></div><div class="dash-chart"><span>WEEKLY FOCUS</span><strong>Performance overview</strong><div><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="dash-tasks"><b>↗ &nbsp; Key performance indicators</b><b>○ &nbsp; Team activity</b><b>○ &nbsp; Reporting period</b></div>',
     crave: '<div class="visual-nav"><i></i><span>CRAVE / OPERATIONS</span><i></i></div><div class="crave-summary"><span>ORDERS / TODAY</span><strong>128</strong><div><b>NEW <i>24</i></b><b>PREPARING <i>38</i></b><b>ON THE WAY <i>66</i></b></div></div><div class="crave-order"><span>RECENT ORDER / #2048</span><strong>Kitchen is preparing</strong></div>',
+    students: '<div class="visual-nav"><i></i><span>STUDENT REGISTRY / RECORDS</span><i></i></div><div class="student-overview"><span>STUDENT MANAGEMENT</span><strong>Registration desk</strong><div class="student-row"><i>01</i><span>New registration</span><b>VERIFIED</b></div><div class="student-row"><i>02</i><span>Profile update</span><b>SAVED</b></div><div class="student-row"><i>03</i><span>Roster search</span><b>READY</b></div></div>',
     churn: '<div class="visual-nav"><i></i><span>TELCO / CUSTOMER ANALYSIS</span><i></i></div><div class="analytics-heading"><span>CHURN MODEL / DATASET</span><strong>7,000+ <i>customers</i></strong></div><div class="analytics-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="analytics-legend"><span>RETENTION PATTERNS</span><b>EDA · CLASSIFICATION</b></div>',
     retail: '<div class="visual-nav"><i></i><span>WALMART / WEEKLY SALES</span><i></i></div><div class="analytics-heading"><span>STORE PERFORMANCE / EXPLORATION</span><strong>Weekly <i>trends</i></strong></div><div class="sales-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="analytics-legend"><span>HOLIDAY &amp; SEASONALITY</span><b>MULTI-STORE VIEW</b></div>',
     forecast: '<div class="visual-nav"><i></i><span>WALMART / SALES MODEL</span><i></i></div><div class="analytics-heading"><span>WEEKLY SALES / FORECAST</span><strong>Model <i>comparison</i></strong></div><div class="forecast-chart"><svg viewBox="0 0 320 90" role="presentation"><path d="M0 72 32 61 64 67 96 44 128 52 160 28 192 39 224 20 256 34 288 12 320 19"/><path class="forecast-line" d="M0 72 32 61 64 67 96 44 128 52 160 28 192 39 224 20 256 34 288 12 320 19"/></svg></div><div class="analytics-legend"><span>ACTUAL VS PREDICTED</span><b>RMSE · MAE</b></div>',
@@ -152,7 +154,7 @@ const projectCard = (project, index) => {
   const destination = project.github || profile.github;
   const label = project.github ? `Open ${project.title} repository on GitHub` : `Browse Akshat’s GitHub profile`;
   return `
-  <a class="project-card project-card--${project.tone} reveal" href="${destination}" target="_blank" rel="noopener noreferrer" aria-label="${label}" style="--card-index:${index}">
+  <a class="project-card project-card--${project.tone} reveal" data-project-card data-project-filter="${project.filter}" href="${destination}" target="_blank" rel="noopener noreferrer" aria-label="${label}" style="--card-index:${index}">
     <div class="project-card-top"><span>${project.number} &nbsp; / &nbsp; ${project.category}</span><span class="project-card-link">VIEW ON GITHUB ${icon('external')}</span></div>
     ${projectVisual(project.visual)}
     <div class="project-card-copy"><h3>${project.title}</h3><p>${project.description}</p><p class="project-outcome">${project.outcome}</p><ul class="tag-list">${project.stack.map((tag) => `<li>${tag}</li>`).join('')}</ul></div>
@@ -162,12 +164,31 @@ const projectCard = (project, index) => {
 const projectSection = () => `
   <section class="projects-section section" id="projects" aria-labelledby="projects-title">
     <div class="container">
-      <div class="section-kicker reveal"><span>03 / SELECTED PROJECTS</span><span>PRODUCTS, DATA &amp; PREDICTION</span></div>
+      <div class="section-kicker reveal"><span>03 / SELECTED PROJECTS</span><span>PRODUCTS, PLATFORMS &amp; SYSTEMS</span></div>
       <div class="projects-heading">
         <h2 class="display-heading reveal" id="projects-title">Ideas are a start.<br /><em>This is the work.</em></h2>
-        <p class="section-aside reveal">From a live civic-services portal and full-stack platforms to customer analytics and retail forecasting.</p>
+        <p class="section-aside reveal">From smart parking and civic services to food delivery, productivity, mobility, and education platforms.</p>
       </div>
-      <div class="project-grid">${projects.map(projectCard).join('')}</div>
+      <div class="project-browser reveal" aria-label="Search and filter projects">
+        <label class="project-search" for="project-search">
+          <span class="micro-label">SEARCH THE WORK</span>
+          <input id="project-search" type="search" placeholder="Search projects or technologies" autocomplete="off" aria-controls="project-grid" />
+        </label>
+        <div class="project-filter-block">
+          <span class="micro-label">FILTER BY FOCUS</span>
+          <div class="project-filters" role="group" aria-label="Filter projects by focus">
+            <button class="project-filter is-active" type="button" data-project-filter-choice="all" aria-pressed="true">All <span data-filter-count>00</span></button>
+            <button class="project-filter" type="button" data-project-filter-choice="full-stack" aria-pressed="false">Full stack <span data-filter-count>00</span></button>
+            <button class="project-filter" type="button" data-project-filter-choice="mobility" aria-pressed="false">Mobility <span data-filter-count>00</span></button>
+            <button class="project-filter" type="button" data-project-filter-choice="analytics" aria-pressed="false">Analytics <span data-filter-count>00</span></button>
+            <button class="project-filter" type="button" data-project-filter-choice="education" aria-pressed="false">Education <span data-filter-count>00</span></button>
+            <button class="project-filter" type="button" data-project-filter-choice="civic-tech" aria-pressed="false">Civic tech <span data-filter-count>00</span></button>
+          </div>
+        </div>
+        <div class="project-results"><p id="project-results" role="status" aria-live="polite"></p><button class="project-reset" id="project-reset" type="button" hidden>Reset filters</button></div>
+      </div>
+      <div class="project-grid" id="project-grid">${projects.map(projectCard).join('')}</div>
+      <p class="project-empty" id="project-empty" hidden>No projects match that search. Try a different term or reset your filters.</p>
       <div class="more-work reveal"><span>MORE WAYS I BUILD</span><a class="text-link" href="${profile.github}" target="_blank" rel="noreferrer">Explore my GitHub ${icon('external')}</a></div>
       <div class="milestone-heading reveal"><span class="section-kicker">EXPERIENCE &amp; EDUCATION</span><h3>Applied learning.<br /><em>Growing in practice.</em></h3></div>
       <div class="milestone-list">${milestones.map((item) => `<article class="milestone reveal"><span class="milestone-date">${item.date}</span><div><p>${item.tag}</p><h4>${item.title}</h4><span>${item.detail}</span></div><i>${icon('arrow')}</i></article>`).join('')}</div>

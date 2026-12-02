@@ -21,6 +21,64 @@ document.querySelector('#app').innerHTML = app();
 document.querySelector('#site-footer').innerHTML = footer();
 document.querySelector('#year').textContent = new Date().getFullYear();
 
+const projectCards = [...document.querySelectorAll('[data-project-card]')];
+const projectSearch = document.querySelector('#project-search');
+const projectFilters = [...document.querySelectorAll('[data-project-filter-choice]')];
+const projectResults = document.querySelector('#project-results');
+const projectEmpty = document.querySelector('#project-empty');
+const projectReset = document.querySelector('#project-reset');
+let activeProjectFilter = 'all';
+
+const updateProjectExplorer = () => {
+  const query = projectSearch.value.trim().toLocaleLowerCase();
+  let visibleCount = 0;
+
+  projectCards.forEach((card) => {
+    const filterMatches = activeProjectFilter === 'all' || card.dataset.projectFilter === activeProjectFilter;
+    const queryMatches = !query || card.textContent.toLocaleLowerCase().includes(query);
+    const visible = filterMatches && queryMatches;
+    card.classList.toggle('is-filtered-out', !visible);
+    if (visible) visibleCount += 1;
+  });
+
+  projectResults.textContent = 'Showing ' + String(visibleCount).padStart(2, '0')
+    + ' of ' + String(projectCards.length).padStart(2, '0') + ' projects';
+  projectEmpty.hidden = visibleCount > 0;
+  projectReset.hidden = !query && activeProjectFilter === 'all';
+};
+
+projectFilters.forEach((button) => {
+  const filter = button.dataset.projectFilterChoice;
+  const count = filter === 'all'
+    ? projectCards.length
+    : projectCards.filter((card) => card.dataset.projectFilter === filter).length;
+  button.querySelector('[data-filter-count]').textContent = String(count).padStart(2, '0');
+
+  button.addEventListener('click', () => {
+    activeProjectFilter = filter;
+    projectFilters.forEach((filterButton) => {
+      const selected = filterButton === button;
+      filterButton.classList.toggle('is-active', selected);
+      filterButton.setAttribute('aria-pressed', String(selected));
+    });
+    updateProjectExplorer();
+  });
+});
+
+projectSearch.addEventListener('input', updateProjectExplorer);
+projectReset.addEventListener('click', () => {
+  projectSearch.value = '';
+  activeProjectFilter = 'all';
+  projectFilters.forEach((button) => {
+    const selected = button.dataset.projectFilterChoice === 'all';
+    button.classList.toggle('is-active', selected);
+    button.setAttribute('aria-pressed', String(selected));
+  });
+  updateProjectExplorer();
+  projectSearch.focus();
+});
+updateProjectExplorer();
+
 const siteHeader = document.querySelector('#site-header');
 const menuButton = document.querySelector('.menu-toggle');
 const navLinks = document.querySelector('.nav-links');
